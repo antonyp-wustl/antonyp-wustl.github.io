@@ -52,6 +52,6 @@ $headings-color: $bone;
   --am-rule-strong: #{rgba($bone, 0.32)};
   --am-dot: #{rgba($bone, 0.12)};     // composite numbers in the spiral
   --am-glow: #{rgba($marigold, 0.16)};
-  --am-shadow: 0 1px 0 #{rgba($bone, 0.04)} inset, 0 18px 40px -24px rgba(0, 0, 0, 0.6);
+  --am-shadow: 0 16px 40px -24px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }

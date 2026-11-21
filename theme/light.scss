@@ -46,6 +46,6 @@ $headings-color: $ink;
   --am-rule-strong: #{rgba($ink, 0.3)};
   --am-dot: #{rgba($ink, 0.14)};
   --am-glow: #{rgba($marigold, 0.22)};
-  --am-shadow: 0 1px 0 #fff inset, 0 18px 40px -26px #{rgba($ink, 0.35)};
+  --am-shadow: 0 16px 40px -24px #{rgba($ink, 0.3)};
   color-scheme: light;
 }

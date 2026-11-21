@@ -1,5 +1,6 @@
 ---
 pagetitle: "antony-mathematics"
+title: "Antony"
 description: "Notes and essays on mathematics: number theory, analysis, and whatever I'm proving this week."
 page-layout: full
 toc: false
@@ -41,7 +42,6 @@ listing:
   <div class="ulam-cursor" aria-hidden="true"></div>
   <div class="ulam-readout" aria-live="polite"></div>
   <div class="hero-text">
-    <p class="hero-kicker">antony-mathematics</p>
     <h1>Antony</h1>
     <p class="hero-lede">Number theory, analysis, and whatever I'm proving this week.</p>
     <div class="hero-actions">
