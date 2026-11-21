@@ -1,0 +1,13 @@
+```{=html}
+<% for (const item of items) { %>
+<div class="ui ui-doc am-open" <%= metadataAttrs(item) %>>
+  <article class="ui-doc__page am-open__page">
+    <div class="ui-doc__label"><%= (item.categories || []).join(' · ') %><% if (item.date) { %> · <%= item.date %><% } %><% if (item['reading-time']) { %> · <%= item['reading-time'] %><% } %></div>
+    <h3 class="ui-doc__title am-open__title"><a href="<%- item.path %>"><%= item.title %></a></h3>
+    <% if (item.subtitle) { %><p class="am-open__sub"><%= item.subtitle %></p><% } %>
+    <% if (item.description) { %><p class="ui-doc__text"><%= item.description %></p><% } %>
+    <p class="am-open__go"><a class="btn btn--secondary" href="<%- item.path %>">Read the essay</a></p>
+  </article>
+</div>
+<% } %>
+```

@@ -1,22 +1,35 @@
 ---
-pagetitle: "antony-mathematics"
+pagetitle: "antony-mathematics: Antony's notebook on number theory and analysis"
 title: "Antony"
-description: "Notes and essays on mathematics: number theory, analysis, and whatever I'm proving this week."
-page-layout: full
+title-block-style: none
+description: "Essays, short notes, olympiad problems and a preprint on number theory and analysis, each written with full proofs."
+page-layout: custom
 toc: false
-title-block-banner: false
-body-classes: am-home
+body-classes: am-home am-kit
+back-to-top-navigation: false
+format:
+  html:
+    include-in-header:
+      - file: theme/home-head.html
+    include-before-body:
+      - file: theme/home-nav.html
 listing:
-  - id: latest
+  - id: recent
+    contents: [posts, notes, problems, results, lectures]
+    sort: "date desc"
+    max-items: 12
+    template: _templates/home-recent.ejs
+    fields: [title, date, categories, path]
+  - id: newest-post
     contents: posts
     sort: "date desc"
-    max-items: 6
-    template: _templates/latest.ejs
+    max-items: 1
+    template: _templates/home-open.ejs
     fields: [title, subtitle, date, description, categories, reading-time, path]
   - id: notebook-latest
     contents: notes
     sort: "date desc"
-    max-items: 4
+    max-items: 3
     template: _templates/notes-mini.ejs
     fields: [title, date, description, path]
   - id: problem-of-the-day
@@ -25,73 +38,163 @@ listing:
     template: _templates/problems.ejs
     template-params:
       id: am-problem-today
+      fallback: true
     date-format: iso
     max-description-length: 600
     fields: [title, date, categories, description, path]
-  - id: topic-grid
-    contents: posts
-    sort: "date desc"
-    template: _templates/topic-grid.ejs
-    fields: [title, categories, path]
 ---
 
-::: {.column-screen}
 ```{=html}
-<section class="ulam-hero">
-  <canvas aria-hidden="true"></canvas>
-  <div class="ulam-cursor" aria-hidden="true"></div>
-  <div class="ulam-readout" aria-live="polite"></div>
-  <div class="hero-text">
-    <h1>Antony</h1>
-    <p class="hero-lede">Number theory, analysis, and whatever I'm proving this week.</p>
-    <div class="hero-actions">
-      <a class="am-button" href="archive.html">Read the writing</a>
-      <a class="am-button am-button-ghost" href="posts/ulam-diagonals/">Why the diagonals?</a>
+<main id="top">
+<section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text">
+    <div class="hero__c">
+      <a class="pill" href="results.html"><span>New preprint, October 2026</span><span class="muted">See the research</span></a>
+      <h1 id="hero-h">Antony's mathematics notebook</h1>
+      <p class="hero__lead">Essays, short notes, olympiad problems and research on number theory and analysis, each written with full proofs. Point at the spiral to factor a number.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="archive.html">Read the writing</a><a class="btn btn--secondary" href="problems.html">Try a problem</a></div>
+    </div>
+    <div class="hero__window">
+      <div class="ly-piece am-win ulam-win">
+        <div class="am-win__bar"><span class="am-win__dots" aria-hidden="true"><i></i><i></i><i></i></span><span><b>Ulam spiral</b> · primes in orange</span><span class="am-win__sp"></span><span class="ulam-readout" aria-live="polite">Point at a square</span></div>
+        <div class="am-win__body ulam-stage">
+          <canvas role="img" aria-label="The integers on a square spiral with the primes filled in; they gather along diagonal lines"></canvas>
+          <div class="ulam-cursor" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="section" id="writing" aria-labelledby="writing-h">
+  <div class="wrap fill-col">
+    <div class="grid">
+      <h2 class="span-5" id="writing-h">Essays with full proofs</h2>
+      <p class="span-6 start-7 muted am-intro">Each essay starts from one question and proves the answer, with figures you can move. The list holds everything new, notes and problems too. <a class="link" href="archive.html">See every post</a></p>
+    </div>
+    <div class="ui app fill">
+      <div class="app__pane app__pane--list">
+```
+
+::: {#recent}
+:::
+
+```{=html}
+      </div>
+      <div class="app__pane app__pane--open">
+```
+
+::: {#newest-post}
+:::
+
+```{=html}
+      </div>
     </div>
   </div>
-  <p class="hero-hint" aria-hidden="true">Hover the spiral to factor any number</p>
 </section>
-<script src="assets/ulam.js"></script>
+
+<section class="section" id="practice" aria-labelledby="practice-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="practice-h">Problems and notes. <span class="muted">Something short to work on each day.</span></h2>
+    </div>
+    <div class="grid">
+      <article class="card card--row card--open span-6">
+        <h3><a href="problems.html">Solve today's problem</a></h3>
+        <p>A new olympiad problem each day, with hints you open one at a time and a full solution.</p>
+        <div class="panel am-panel">
+          <div class="am-panel__in">
 ```
-:::
-
-::: {.am-home-body .column-page}
-
-```{=html}
-<div class="am-section-head">
-  <h2>Latest writing</h2>
-  <a href="archive.html">All posts →</a>
-</div>
-```
-
-::: {#latest}
-:::
-
-```{=html}
-<div class="am-section-head">
-  <h2>From the notebook</h2>
-  <a href="notebook.html">All notes →</a>
-</div>
-```
-
-::: {#notebook-latest}
-:::
 
 ::: {#problem-of-the-day}
 :::
 
 ```{=html}
-<div id="am-today" class="am-today" hidden></div>
+            <div id="am-today" class="am-today" data-bare hidden></div>
+          </div>
+        </div>
+      </article>
+      <article class="card card--row card--open span-6">
+        <h3><a href="notebook.html">Read the notebook</a></h3>
+        <p>Short notes on a result, a trick or a proof worth keeping, each a few lines long.</p>
+        <div class="panel am-panel">
+          <div class="am-panel__in">
 ```
+
+::: {#notebook-latest}
+:::
 
 ```{=html}
-<div class="am-section-head">
-  <h2>Browse by topic</h2>
-  <a href="topics.html">All topics →</a>
-</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section ground-inverse" id="research" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="research-h">
+  <div class="wrap">
+    <div class="grid grid--top">
+      <div class="span-5 stack-6">
+        <h2 id="research-h">Research with every step shown</h2>
+        <p class="t-lead">The current preprint counts the singular 3 × 3 integer matrices with entries up to N and finds the constant in closed form.</p>
+        <ul class="am-facts">
+          <li>Preprint, October 2026</li>
+          <li>Seven sections, a 100-row table of exact counts</li>
+          <li>The full text on the page, the PDF beside it</li>
+        </ul>
+        <a class="link" href="results/singular-integer-matrices/">Read the preprint</a>
+      </div>
+      <div class="frame frame--split span-6 start-7 am-paper-frame">
+        <article class="am-paper">
+          <p class="am-paper__label">Theorem 1.1</p>
 ```
 
-::: {#topic-grid}
-:::
+Let $S_3(N)$ count the $3\times 3$ integer matrices with entries in $\{-N,\dots,N\}$ and determinant zero. Then
 
-:::
+$$
+\begin{gathered}S_3(N)\sim C_3\,N^6\log N,\\[4pt] C_3=\frac{15\,(12-\pi^2)}{4\,\zeta(3)}=6.6460942\ldots\end{gathered}
+$$
+
+So a random such matrix is singular with probability about $6.6461\,\log N/N^3$.
+
+```{=html}
+          <img class="am-paper__fig" src="results/singular-integer-matrices/figures/asymptotic-fit.png" alt="The exact counts divided by N to the sixth power, plotted against log N, settling onto a line of slope C three" loading="lazy">
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Start with the newest essay</h2>
+        <p class="t-small muted">Posts, notes, problems and results each have their own RSS feed.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="archive.html">Read the writing<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo footer__name" href="#top"><img class="nav__img" src="assets/logo.svg" alt="" width="40" height="40">antony-mathematics</a>
+        </div>
+        <div class="span-2 footer__col"><h3>Writing</h3><ul><li><a href="archive.html">Essays</a></li><li><a href="notebook.html">Notebook</a></li><li><a href="topics.html">Topics</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Practice</h3><ul><li><a href="problems.html">Problems</a></li><li><a href="theorems.html">Theorems</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Research</h3><ul><li><a href="results.html">Results</a></li><li><a href="lectures.html">Lectures</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Follow</h3><ul><li><a href="about.html">About</a></li><li><a href="archive.xml">RSS feed</a></li><li><a href="https://github.com/antonyp-wustl">GitHub</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Antony</span>
+        <span class="muted">Press <kbd>/</kbd> to search, <kbd>t</kbd> to switch theme</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="assets/ulam.js" defer></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+```

@@ -1,0 +1,54 @@
+<!-- Home page only (index.qmd): the taste-skill kit. Deal: hero centred, nav-mega, close-type,
+     footer-dark, rhythm space, buttons pill, mark stack, ground sky, moment line-carries-colour,
+     palette graphite-safety-orange, type geist. -->
+<script>
+// Quarto writes <html> itself, so the kit's page attributes are set here, before the first paint.
+(function (h) {
+  h.setAttribute('data-type', 'software');
+  h.setAttribute('data-radius', 'soft');
+  h.setAttribute('data-ground', 'sky');
+  h.setAttribute('data-buttons', 'pill');
+  h.setAttribute('data-motion', '');
+})(document.documentElement);
+</script>
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<meta name="theme-color" content="#18191b">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #18191b; --p-surface: #222427; --p-ink: #eff0f1; --p-muted: #9c9ea3;
+  --p-accent: #ff4a1f; --p-accent-ink: #18191b; --p-action: #ff4a1f; --p-action-ink: #18191b;
+  --p-inv-bg: #eff0f1; --p-inv-surface: #dedfe0; --p-inv-ink: #18191b; --p-inv-muted: #5b5c5e;
+  --p-inv-accent: #18191b; --p-inv-accent-ink: #eff0f1; --p-inv-action: #18191b; --p-inv-action-ink: #eff0f1;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/ui/window/fragment.css">
+<link rel="stylesheet" href="/assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="/assets/home.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/line-carries-colour/moment.js">
+<script>
+// The light grade: Quarto keeps the reader's light/dark choice in localStorage; read it before the
+// first paint so the kit's tokens match the stylesheet Quarto is about to switch on.
+(function () {
+  try {
+    // this site defaults to dark, where Quarto stores "alternate"; "default" is the light theme
+    if (localStorage.getItem('quarto-color-scheme') === 'default') document.documentElement.setAttribute('data-grade', 'light');
+  } catch (e) {}
+})();
+</script>

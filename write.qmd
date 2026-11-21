@@ -9,7 +9,7 @@ include-in-header:
       <link rel="manifest" href="/assets/write.webmanifest">
       <link rel="apple-touch-icon" href="/assets/icons/write-180.png">
       <meta name="apple-mobile-web-app-title" content="Write">
-      <meta name="theme-color" content="#142449">
+      <meta name="theme-color" content="#18191b">
 ---
 
 ```{=html}

@@ -4,3 +4,6 @@
 /.claude/
 /.pdf-cache/
 /worker/.wrangler/
+
+# taste-skill check runs (screenshots, browser profiles, gate state)
+.taste-skill/

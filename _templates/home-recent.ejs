@@ -1,0 +1,32 @@
+<%
+// The list pane of the home page's writing window: everything new, newest first.
+const kindOf = (p) => {
+  const s = String(p).replace(/\\/g, '/').replace(/^\.?\//, '');
+  if (s.startsWith('notes/')) return ['Note', 2];
+  if (s.startsWith('problems/')) return ['Problem', 3];
+  if (s.startsWith('results/')) return ['Preprint', 5];
+  if (s.startsWith('lectures/')) return ['Lecture', 4];
+  return ['Essay', 1];
+};
+const short = (d) => String(d || '').replace(/,? \d{4}$/, '');
+%>
+```{=html}
+<div class="ui ui-panel ui-win am-list">
+  <div class="ui-win__bar">
+    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="ui-win__crumb">antony-mathematics <i>/</i> <b>Recent</b></span>
+    <span class="ui-spacer"></span>
+    <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+  </div>
+  <ul class="ui-win__rows am-list__rows">
+  <% for (const item of items) { const [kind, tone] = kindOf(item.path); %>
+    <li class="ui-win__row am-list__row" <%= metadataAttrs(item) %>>
+      <span class="ui-avatar" data-tone="<%- tone %>" aria-hidden="true"><%= kind.slice(0, 1) %></span>
+      <a class="ui-win__who am-list__title" href="<%- item.path %>"><%= item.title || ('Note, ' + item.date) %></a>
+      <span class="ui-win__sub"><%= kind %><% if (item.categories && item.categories.length) { %> · <%= item.categories[0] %><% } %></span>
+      <span class="ui-win__age"><%= short(item.date) %></span>
+    </li>
+  <% } %>
+  </ul>
+</div>
+```

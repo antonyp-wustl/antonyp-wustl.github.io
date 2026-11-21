@@ -31,22 +31,24 @@ website:
     logo-alt: "antony-mathematics home"
     title: "antony-mathematics"
     pinned: false
-    collapse-below: xl     # nine tabs only fit side by side from 1200 px; narrower screens get the ☰ menu
+    collapse-below: lg     # the same four words as the home page's bar; narrower screens get the menu
     left:
       - text: Writing
-        href: archive.qmd
-      - text: Notebook
-        href: notebook.qmd
+        menu:
+          - text: Essays
+            href: archive.qmd
+          - text: Notebook
+            href: notebook.qmd
+          - text: Topics
+            href: topics.qmd
+          - text: Theorems
+            href: theorems.qmd
+          - text: Lectures
+            href: lectures.qmd
       - text: Problems
         href: problems.qmd
-      - text: Lectures
-        href: lectures.qmd
-      - text: Results
+      - text: Research
         href: results.qmd
-      - text: Topics
-        href: topics.qmd
-      - text: Theorems
-        href: theorems.qmd
       - text: About
         href: about.qmd
     right:
@@ -96,8 +98,8 @@ format:
     code-overflow: wrap
     include-in-header:
       - text: |
-          <link href="/assets/fonts/fonts.css" rel="stylesheet">
-          <link rel="preload" href="/assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+          <link href="/assets/fonts/geist.css" rel="stylesheet">
+          <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
       - file: theme/katex-macros.html
     include-after-body:
       - file: theme/site.html

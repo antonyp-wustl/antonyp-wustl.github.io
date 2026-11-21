@@ -46,7 +46,7 @@ html`<div class="am-stat-row">
 Plot.plot({
   height: 260,
   marginLeft: 50,
-  style: {background: "transparent", fontFamily: "Familjen Grotesk, sans-serif", fontSize: "13px"},
+  style: {background: "transparent", fontFamily: "Geist, sans-serif", fontSize: "13px"},
   x: {label: "n", grid: false},
   y: {label: "partial sum", domain: [1, 1.7], grid: true},
   marks: [

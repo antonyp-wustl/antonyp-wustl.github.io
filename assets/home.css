@@ -1,0 +1,144 @@
+/* Home page (index.qmd) on the taste-skill kit: page CSS only, no kit file is edited.
+   1. Quarto's chrome steps aside on this one page (its search overlay and theme switch stay). */
+html:has(body.am-kit) { font-size: 16px; scroll-padding-top: 0; scroll-behavior: auto; }
+body.am-kit { padding-top: 0 !important; background: var(--bg); color: var(--ink); font-family: var(--font-text); }
+body.am-kit #quarto-header,
+body.am-kit > footer.footer,
+body.am-kit #quarto-back-to-top,
+body.am-kit .am-progress { display: none !important; }
+body.am-kit #quarto-content { display: block; margin: 0; padding: 0; max-width: none; }
+body.am-kit main.content { margin: 0 !important; padding: 0 !important; max-width: none; }
+body.am-kit main.content > p:empty { display: none; }
+body.am-kit .quarto-listing { margin: 0; padding: 0; }
+body.am-kit a { text-decoration: none; }
+body.am-kit main a.link, body.am-kit .am-intro a { color: var(--ink); }
+body.am-kit h1, body.am-kit h2, body.am-kit h3 { font-family: var(--font-display); border: 0; padding: 0; }
+body.am-kit .btn { font-family: var(--font-text); line-height: 1; }
+body.am-kit .btn--primary, body.am-kit .btn--primary:hover { color: var(--action-ink); }
+body.am-kit .btn--secondary, body.am-kit .btn--secondary:hover { color: var(--ink); }
+
+/* 2. The light grade (the reader's own choice, read before the first paint): the palette's inverse pair */
+html[data-grade="light"] {
+  --p-bg: #eff0f1; --p-surface: #dedfe0; --p-ink: #18191b; --p-muted: #5b5c5e;
+  --p-accent: #c2380f; --p-accent-ink: #ffffff; --p-action: #18191b; --p-action-ink: #eff0f1;
+  --p-inv-bg: #18191b; --p-inv-surface: #222427; --p-inv-ink: #eff0f1; --p-inv-muted: #9c9ea3;
+  --p-inv-accent: #ff4a1f; --p-inv-accent-ink: #18191b; --p-inv-action: #ff4a1f; --p-inv-action-ink: #18191b;
+}
+
+/* 3. The nav: the site's logo file, and two icon controls before the main button */
+.nav__img { width: 28px; height: 28px; border-radius: 6px; flex: none; }
+.nav__icon { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--muted); cursor: pointer; transition: color var(--m-in, 150ms) var(--ease), background-color var(--m-in, 150ms) var(--ease); }
+.nav__icon:hover { color: var(--ink); background: color-mix(in oklab, var(--bg) 92%, var(--ink)); }
+.nav__actions { gap: var(--s-2); }
+
+/* 4. The hero's window: the Ulam spiral, live, in a dark app window on the lit ground */
+.am-win { background: #111214; color: #eff0f1; border: 1px solid rgba(239, 240, 241, .12); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 64px -32px rgba(10, 12, 20, .55); }
+.am-win__bar { display: flex; align-items: center; gap: var(--s-3); height: 44px; padding: 0 var(--s-4); border-bottom: 1px solid rgba(239, 240, 241, .1); font: 400 13px/1 var(--font-text); color: #9c9ea3; }
+.am-win__bar b { color: #eff0f1; font-weight: 500; }
+.am-win__dots { display: inline-flex; gap: 6px; }
+.am-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(239, 240, 241, .18); }
+.am-win__sp { flex: 1; }
+.ulam-readout { font: 400 13px/1 var(--font-mono); color: #eff0f1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ulam-readout sup { font-size: .75em; }
+.ulam-stage { position: relative; height: 260px; }
+.ulam-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+.ulam-cursor { position: absolute; left: 0; top: 0; width: 7px; height: 7px; outline: 1px solid #eff0f1; outline-offset: 1px; pointer-events: none; opacity: 0; }
+.ulam-stage.inspecting .ulam-cursor { opacity: 1; }
+@media (max-width: 639px) { .ulam-stage { height: 240px; } .am-win__bar > span:nth-child(2) { display: none; } }
+
+/* 5. The writing window (app-frame recipe): everything new beside the newest essay */
+.am-intro { font-size: var(--t-body); line-height: 1.6; }
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+.am-list__rows { list-style: none; margin: 0; padding: 0; }
+.am-list__row { position: relative; }
+.am-list__title { color: var(--u-ink); }
+.am-list__title::after { content: ""; position: absolute; inset: 0; }
+.am-list__row:hover { background: var(--u-hover, color-mix(in oklab, var(--u-bg) 94%, var(--u-ink))); }
+.am-list__row:hover .am-list__title { text-decoration: underline; text-underline-offset: 3px; }
+.am-open { height: 100%; }
+.am-open__page { padding: var(--s-7) var(--s-7) var(--s-8); max-width: 640px; }
+.am-open__title { margin: var(--s-3) 0 var(--s-2); font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 500; }
+.am-open__title a { color: var(--u-ink); }
+.am-open__sub { margin: 0 0 var(--s-4); color: var(--u-muted); font-size: 18px; line-height: 1.5; }
+.am-open .ui-doc__text { font-size: 16px; line-height: 1.6; }
+.am-open__go { margin-top: var(--s-6); }
+
+/* 6. Problems and notes: each card's panel holds the real thing */
+#practice .panel { --p-h: 336px; }
+.am-panel { overflow: hidden; }
+.am-panel__in { position: absolute; inset: var(--s-6) var(--s-6) auto var(--s-6); }
+.am-panel .am-problem-card { padding: var(--s-5) var(--s-6); background: var(--u-bg, var(--bg)); border: 1px solid var(--line); border-radius: var(--r-md); }
+.am-panel .am-problem-card h2 { font-size: 20px; margin: var(--s-2) 0; }
+.am-panel .am-fallback-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.am-panel .am-fallback-list li { padding: var(--s-4) var(--s-5); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); }
+.am-panel .am-fallback-list a { color: var(--ink); }
+.am-panel .am-fallback-list span { display: block; color: var(--muted); font-size: var(--t-small); margin: var(--s-1) 0 0; }
+.am-panel .am-notes-mini { display: grid; gap: var(--s-3); grid-template-columns: 1fr; margin: 0; }
+.am-panel .am-notes-mini a { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4) var(--s-5); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); color: var(--ink); }
+.am-panel .am-notes-mini-date { font: 400 13px/1 var(--font-mono); color: var(--muted); }
+.am-panel .am-notes-mini-text { font-size: var(--t-body); line-height: 1.5; }
+@media (max-width: 639px) { #practice .panel { --p-h: 260px; } .am-panel__in { inset: var(--s-4) var(--s-4) auto var(--s-4); } }
+
+/* 7. Research: a page of the preprint, its theorem and one of its figures */
+.am-facts { list-style: none; margin-bottom: 0; padding: 0; display: grid; gap: var(--s-2); color: var(--ink); }
+.am-facts li { padding-left: var(--s-5); position: relative; }
+.am-facts li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.am-paper-frame { background: #fbfbfa; color: #18191b; border: 1px solid rgba(24, 25, 27, .12); border-radius: var(--r-lg); overflow: hidden; }
+.am-paper { padding: var(--s-7) var(--s-7) 0; font-size: 16px; line-height: 1.6; }
+.am-paper p { margin: 0 0 var(--s-4); color: #18191b; max-width: none; }
+.am-paper .am-paper__label { font: 500 13px/1 var(--font-text); color: #5b5c5e; margin-bottom: var(--s-4); }
+.am-paper .katex-display { margin: var(--s-4) 0; overflow-x: auto; overflow-y: hidden; }
+.am-paper__fig { display: block; width: 100%; height: auto; margin-top: var(--s-4); border-radius: var(--r-sm); }
+@media (max-width: 639px) { .am-paper { padding: var(--s-5) var(--s-5) 0; } }
+
+/* 8. The footer: the name larger, the shortcuts as quiet text */
+.footer__name { font: var(--display-weight) clamp(30px, 2vw + 14px, 48px)/1 var(--font-display); letter-spacing: var(--display-tracking); gap: var(--s-3); }
+.footer__name .nav__img { width: 40px; height: 40px; border-radius: 8px; }
+.footer__legal kbd { font: 400 12px/1 var(--font-mono); padding: 2px 6px; border: 1px solid var(--line-strong); border-radius: 4px; background: none; color: var(--ink); box-shadow: none; }
+
+body.am-kit #title-block-header { display: none; }
+body.am-kit main#top { margin: 0 !important; padding: 0 !important; max-width: none; }
+
+/* 9. Fitting each section to its screens (layout check at 1440, 1024, 820, 768 and 390) */
+.am-paper-frame { aspect-ratio: 5 / 4; }
+@media (min-width: 1024px) and (max-width: 1279px) { #practice .panel { --p-h: 280px; } }
+@media (min-width: 640px) and (max-width: 1023px) { #practice .panel { --p-h: 520px; } .am-paper-frame { aspect-ratio: 16 / 9; } }
+@media (max-width: 639px) {
+  #practice .panel { --p-h: 156px; }
+  .am-paper-frame { aspect-ratio: 4 / 3; }
+  #research .am-facts { display: none; }
+}
+@media (max-width: 479px) {
+  header.nav .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* 10. The open essay takes its whole pane as one page (no card inside the window), and the
+       article stylesheet's heading margins stay off the home page */
+body.am-kit main h2, body.am-kit main h3 { margin-top: 0; }
+.app .am-open.ui-doc { width: 100%; padding-right: 0; display: block; }
+.app .am-open .ui-doc__page { width: auto; max-width: 680px; padding: var(--s-7) var(--s-8) var(--s-8); background: none; border: 0; border-radius: 0; box-shadow: none; }
+@media (max-width: 639px) { .app .am-open .ui-doc__page { padding: var(--s-5); } }
+body.am-kit .card h3 a { color: var(--ink); }
+body.am-kit .card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* the paper page starts at the frame's top and is cut by its foot */
+.am-paper-frame { padding: 0; align-items: flex-start; justify-content: flex-start; }
+.am-paper-frame > .am-paper { width: 100%; }
+/* Bootstrap colours every heading and pads Quarto's own footer; the kit's grounds set both here */
+body.am-kit :is(h1, h2, h3, h4) { color: inherit; }
+body.am-kit #quarto-content > footer.footer.closing { padding-top: var(--padt); padding-bottom: calc(var(--padb) + var(--bar, 0px)); margin: 0; }

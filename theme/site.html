@@ -17,6 +17,18 @@
   const typeset = (el) => window.Quarto?.typesetMath?.(el);
   const noteTitle = (p) => p.title || 'Note, ' + fmt(p.date);
 
+  // Home page (the kit nav): its search button opens Quarto's search, its theme button flips the theme,
+  // and the kit's light grade follows whichever stylesheet Quarto has switched on.
+  if (document.body.classList.contains('am-kit')) {
+    const grade = () => document.documentElement.toggleAttribute('data-grade', document.body.classList.contains('quarto-light')) && document.documentElement.setAttribute('data-grade', 'light');
+    new MutationObserver(grade).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    grade();
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-am-search]')) document.querySelector('#quarto-search .aa-DetachedSearchButton, #quarto-search button')?.click();
+      if (e.target.closest('[data-am-theme]')) window.quartoToggleColorScheme?.();
+    });
+  }
+
   // Auto-generated excerpts (home page notebook strip) can end in empty maths spans,
   // which stop Quarto's KaTeX pass. This runs first, before DOMContentLoaded.
   document.querySelectorAll('span.math:empty').forEach((n) => n.remove());
@@ -525,8 +537,11 @@
       const d = new Date();
       const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
       const p = list[day % list.length];
-      todayHost.innerHTML = `<div class="am-section-head"><h2>Problem of the day</h2><a href="${sitePage('problems')}">All problems →</a></div>
-        ${problemCard(p, solved().has(problemKey(p.path)))}`;
+      // The home page card brings its own heading (data-bare); elsewhere the box adds one.
+      const card = problemCard(p, solved().has(problemKey(p.path)));
+      todayHost.innerHTML = todayHost.hasAttribute('data-bare') ? card
+        : `<div class="am-section-head"><h2>Problem of the day</h2><a href="${sitePage('problems')}">All problems →</a></div>${card}`;
+      todayHost.parentElement.querySelector('.am-fallback-list')?.remove();
       todayHost.hidden = false;
     }
   }
@@ -553,7 +568,7 @@
         <p class="am-subscribe-alt">Feeds: ${feeds}.</p>`;
     return box;
   };
-  if (todayHost) todayHost.after(subscribeBox());
+  if (todayHost && !document.body.classList.contains('am-kit')) todayHost.after(subscribeBox());
 
   if (!page || !main) return;
 

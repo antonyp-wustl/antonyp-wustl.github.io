@@ -78,8 +78,8 @@ function spiral() {
     const px = cx + x * cell, py = cy + y * cell;
     if (px > 380 && px < W + cell && py > -cell && py < H + cell) {
       const fade = Math.max(0, Math.min(1, (px - 420) / 420));
-      if (sieve[n]) marks.push(`<rect x="${(px - 5.5).toFixed(1)}" y="${(py - 5.5).toFixed(1)}" width="11" height="11" fill="#f2b134" opacity="${(0.25 + 0.75 * fade).toFixed(2)}"/>`);
-      else marks.push(`<circle cx="${px}" cy="${py}" r="1.6" fill="#9aa3b8" opacity="${(0.15 + 0.3 * fade).toFixed(2)}"/>`);
+      if (sieve[n]) marks.push(`<rect x="${(px - 5.5).toFixed(1)}" y="${(py - 5.5).toFixed(1)}" width="11" height="11" fill="#ff4a1f" opacity="${(0.25 + 0.75 * fade).toFixed(2)}"/>`);
+      else marks.push(`<circle cx="${px}" cy="${py}" r="1.6" fill="#9c9ea3" opacity="${(0.15 + 0.3 * fade).toFixed(2)}"/>`);
     }
     x += dx; y += dy;
     if (++step === run) { step = 0; [dx, dy] = [dy, -dx]; if (++turns % 2 === 0) run++; }
@@ -91,21 +91,21 @@ function cardHtml({ title, kicker, chips, footer }) {
   const size = title.length < 34 ? 72 : title.length < 60 ? 60 : title.length < 90 ? 50 : 42;
   const logo = fs.readFileSync(path.join(root, 'assets/logo.svg'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
   return `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=block" rel="stylesheet">
 <style>
   * { margin: 0; box-sizing: border-box; }
-  html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: #142449; }
-  body { position: relative; font-family: "Familjen Grotesk", "Segoe UI", Arial, sans-serif; color: #e9e4d6; }
+  html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: #18191b; }
+  body { position: relative; font-family: "Geist", "Segoe UI", Arial, sans-serif; color: #eff0f1; }
   svg.bg { position: absolute; inset: 0; }
-  .fade { position: absolute; inset: 0; background: linear-gradient(90deg, #142449 0%, #142449 38%, rgba(20,36,73,0.75) 58%, rgba(20,36,73,0) 85%); }
+  .fade { position: absolute; inset: 0; background: linear-gradient(90deg, #18191b 0%, #18191b 38%, rgba(24,25,27,0.75) 58%, rgba(24,25,27,0) 85%); }
   .text { position: absolute; left: 80px; top: 72px; bottom: 64px; width: 690px; display: flex; flex-direction: column; }
-  .kicker { display: flex; align-items: center; gap: 16px; font-size: 22px; font-weight: 600; letter-spacing: 0.02em; color: #f2b134; }
+  .kicker { display: flex; align-items: center; gap: 16px; font-size: 22px; font-weight: 600; letter-spacing: 0.02em; color: #ff4a1f; }
   .kicker svg { width: 44px; height: 44px; }
   .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; margin-bottom: 26px; }
-  .chip { font-size: 19px; font-weight: 600; padding: 7px 16px; border: 1.5px solid rgba(233,228,214,0.35); border-radius: 999px; color: #c9cede; }
-  h1 { font-size: ${size}px; line-height: 1.06; font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
-  .foot { margin-top: 34px; font-family: "JetBrains Mono", Consolas, monospace; font-size: 20px; color: #9aa3b8; }
-  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #f2b134; }
+  .chip { font-size: 19px; font-weight: 600; padding: 7px 16px; border: 1.5px solid rgba(239,240,241,0.35); border-radius: 999px; color: #c9cbce; }
+  h1 { font-size: ${size}px; line-height: 1.06; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
+  .foot { margin-top: 34px; font-family: "Geist Mono", Consolas, monospace; font-size: 20px; color: #9c9ea3; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #ff4a1f; }
 </style></head><body>
 <svg class="bg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${spiral()}</svg>
 <div class="fade"></div>

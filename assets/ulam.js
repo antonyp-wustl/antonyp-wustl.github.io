@@ -1,11 +1,13 @@
-// Ulam spiral hero: integers laid out on a square spiral from the centre,
+// Ulam spiral in the home page's hero window: integers laid out on a square spiral from the centre,
 // primes drawn as squares. Hover (or tap) any cell to factor its number.
 (() => {
-  const hero = document.querySelector('.ulam-hero');
+  const hero = document.querySelector('.ulam-stage');
   if (!hero) return;
+  const win = hero.closest('.ulam-win') || hero;
   const canvas = hero.querySelector('canvas');
   const cursor = hero.querySelector('.ulam-cursor');
-  const readout = hero.querySelector('.ulam-readout');
+  const readout = win.querySelector('.ulam-readout');
+  const resting = readout.textContent;
   const ctx = canvas.getContext('2d');
 
   const CELL = 7;
@@ -17,8 +19,9 @@
 
   function readColors() {
     const css = getComputedStyle(document.documentElement);
-    PRIME = css.getPropertyValue('--am-accent').trim() || '#f2b134';
-    OTHER = css.getPropertyValue('--am-dot').trim() || 'rgba(233, 228, 214, 0.12)';
+    // the window is dark in both themes, so the primes keep the dark palette's orange
+    PRIME = css.getPropertyValue('--ulam-prime').trim() || '#ff4a1f';
+    OTHER = css.getPropertyValue('--ulam-dot').trim() || 'rgba(239, 240, 241, 0.16)';
   }
 
   function sieve(n) {
@@ -129,7 +132,7 @@
     cursor.style.transform = `translate(${offX + c * CELL}px, ${offY + r * CELL}px)`;
     hero.classList.add('inspecting');
   }
-  const hide = () => hero.classList.remove('inspecting');
+  const hide = () => { hero.classList.remove('inspecting'); readout.textContent = resting; };
 
   canvas.addEventListener('pointermove', inspect);
   canvas.addEventListener('pointerdown', inspect);

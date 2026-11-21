@@ -1,57 +1,59 @@
 /*-- scss:defaults --*/
-// "Night" palette: Prussian blue paper, bone ink, marigold for primes and links.
-$prussian: #142449;
-$deep:     #0d1a38;
-$raised:   #1a2d57;
-$bone:     #e9e4d6;
-$fog:      #9aa3b8;
-$marigold: #f2b134;
+// "Graphite" palette (the default): near-black ground, bone-white ink, one safety orange for
+// the primes, links and the main button. The home page's kit uses the same values (theme/home-head.html).
+$graphite: #18191b;
+$raised:   #222427;
+$deep:     #111214;
+$ink:      #eff0f1;
+$muted:    #9c9ea3;
+$orange:   #ff4a1f;
 
 $web-font-path: false;
 
-$body-bg: $prussian;
-$body-color: $bone;
-$primary: $marigold;
-$link-color: $marigold;
-$text-muted: $fog;
-$border-color: rgba($bone, 0.14);
+$body-bg: $graphite;
+$body-color: $ink;
+$primary: $orange;
+$link-color: $orange;
+$text-muted: $muted;
+$border-color: rgba($ink, 0.12);
 
-$navbar-bg: $prussian;
-$navbar-fg: $bone;
-$navbar-hl: $marigold;
-$footer-bg: $prussian;
-$footer-fg: $fog;
+$navbar-bg: $graphite;
+$navbar-fg: $ink;
+$navbar-hl: $ink;
+$footer-bg: $deep;
+$footer-fg: $muted;
 
-$code-color: $marigold;
+$code-color: #ff8a6b;
 $code-block-bg: $deep;
 $input-bg: $deep;
-$input-color: $bone;
-$dropdown-bg: $deep;
-$dropdown-link-color: $bone;
+$input-color: $ink;
+$dropdown-bg: $graphite;
+$dropdown-link-color: $ink;
 $list-group-bg: $deep;
-$popover-bg: $deep;
-$tooltip-bg: $deep;
-$callout-color-note: #7aa2f7;
+$popover-bg: $raised;
+$tooltip-bg: $raised;
+$callout-color-note: #7cb4ff;
 
-$font-family-sans-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-$font-family-monospace: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
-$headings-font-family: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
-$headings-color: $bone;
+$font-family-sans-serif: "Geist", system-ui, sans-serif;
+$font-family-monospace: "Geist Mono", ui-monospace, Consolas, monospace;
+$headings-font-family: "Geist", system-ui, sans-serif;
+$headings-color: $ink;
 
 /*-- scss:rules --*/
 :root {
-  --am-bg: #{$prussian};
-  --am-surface: #{$deep};
+  --am-bg: #{$graphite};
+  --am-surface: #{$raised};
   --am-raised: #{$raised};
-  --am-ink: #{$bone};
-  --am-muted: #{$fog};
-  --am-accent: #{$marigold};
-  --am-accent-ink: #{$marigold};      // accent used as text
-  --am-on-accent: #{$deep};           // text sitting on an accent fill
-  --am-rule: #{rgba($bone, 0.14)};
-  --am-rule-strong: #{rgba($bone, 0.32)};
-  --am-dot: #{rgba($bone, 0.12)};     // composite numbers in the spiral
-  --am-glow: #{rgba($marigold, 0.16)};
-  --am-shadow: 0 16px 40px -24px rgba(0, 0, 0, 0.6);
+  --am-deep: #{$deep};
+  --am-ink: #{$ink};
+  --am-muted: #{$muted};
+  --am-accent: #{$orange};
+  --am-accent-ink: #{$orange};       // accent used as text
+  --am-on-accent: #{$graphite};      // text sitting on an accent fill
+  --am-rule: #{rgba($ink, 0.12)};
+  --am-rule-strong: #{rgba($ink, 0.24)};
+  --am-dot: #{rgba($ink, 0.16)};
+  --am-glow: #{rgba($orange, 0.22)};
+  --am-shadow: 0 16px 40px -24px rgba(0, 0, 0, 0.7);
   color-scheme: dark;
 }
