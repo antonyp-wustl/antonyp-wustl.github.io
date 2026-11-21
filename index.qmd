@@ -132,7 +132,7 @@ listing:
   </div>
 </section>
 
-<section class="section ground-inverse" id="research" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="research-h">
+<section class="section ground-surface" id="research" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="research-h">
   <div class="wrap">
     <div class="grid grid--top">
       <div class="span-5 stack-6">

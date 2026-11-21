@@ -99,10 +99,10 @@ html[data-grade="light"] {
 .am-facts { list-style: none; margin-bottom: 0; padding: 0; display: grid; gap: var(--s-2); color: var(--ink); }
 .am-facts li { padding-left: var(--s-5); position: relative; }
 .am-facts li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
-.am-paper-frame { background: #fbfbfa; color: #18191b; border: 1px solid rgba(24, 25, 27, .12); border-radius: var(--r-lg); overflow: hidden; }
+.am-paper-frame { background: var(--am-paper, #111214); color: var(--am-paper-ink, #eff0f1); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
 .am-paper { padding: var(--s-7) var(--s-7) 0; font-size: 16px; line-height: 1.6; }
-.am-paper p { margin: 0 0 var(--s-4); color: #18191b; max-width: none; }
-.am-paper .am-paper__label { font: 500 13px/1 var(--font-text); color: #5b5c5e; margin-bottom: var(--s-4); }
+.am-paper p { margin: 0 0 var(--s-4); color: inherit; max-width: none; }
+.am-paper .am-paper__label { font: 500 13px/1 var(--font-text); color: var(--muted); margin-bottom: var(--s-4); }
 .am-paper .katex-display { margin: var(--s-4) 0; overflow-x: auto; overflow-y: hidden; }
 .am-paper__fig { display: block; width: 100%; height: auto; margin-top: var(--s-4); border-radius: var(--r-sm); }
 @media (max-width: 639px) { .am-paper { padding: var(--s-5) var(--s-5) 0; } }
@@ -142,3 +142,12 @@ body.am-kit .card h3 a:hover { text-decoration: underline; text-underline-offset
 /* Bootstrap colours every heading and pads Quarto's own footer; the kit's grounds set both here */
 body.am-kit :is(h1, h2, h3, h4) { color: inherit; }
 body.am-kit #quarto-content > footer.footer.closing { padding-top: var(--padt); padding-bottom: calc(var(--padb) + var(--bar, 0px)); margin: 0; }
+
+/* 11. Dark mode has no light boxes: the lit panels (the spiral's frame, the problem and notebook
+       panels) take a dark ground, and the paper's white figures are inverted onto the dark page.
+       The light theme keeps the sky ground and the white paper. */
+html:not([data-grade="light"]) {
+  --ground-bg: #222427; --ground-surface: #2a2c30; --ground-ink: #eff0f1; --ground-muted: #9c9ea3; --ground-accent: #ff4a1f;
+}
+html[data-grade="light"] { --am-paper: #fbfbfa; --am-paper-ink: #18191b; }
+html:not([data-grade="light"]) :is(.am-paper__fig, .menu-card .frame__img) { filter: invert(0.92) hue-rotate(180deg); }
