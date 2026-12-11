@@ -1,0 +1,18 @@
+---
+title: Properties of Magic Squares
+date: 2026-12-10
+categories: [Linear Algebra]
+source: Anthropic
+difficulty: 5
+---
+
+
+A $3 \times 3$ real matrix is a magic square if its three row sums, its three column sums, and its two diagonal sums are all equal. 
+
+(a) Prove that the magic squares form a subspace $\mathcal{M}$ of $M_{3 \times 3}$.
+
+(b) Find dim($\mathcal{M}$) and a basis of $\mathcal{M}$
+
+(c) Prove that in every magic square, the center entry is one third of the common sum. 
+
+(d) Prove that the magic squares with common sum 0 form a subspace of $\mathcal{M}$, and find its dimension.
